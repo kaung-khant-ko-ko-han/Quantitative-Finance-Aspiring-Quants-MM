@@ -1,0 +1,11 @@
+/target
+*.swp
+*.swo
+*~
+.DS_Store
+*.pdb
+*.ilk
+__pycache__/
+*.pyc
+examples/*.rs
+!examples/.gitkeep

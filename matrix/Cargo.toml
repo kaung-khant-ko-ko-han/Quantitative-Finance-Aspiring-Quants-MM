@@ -1,0 +1,10 @@
+[package]
+name = "qrsdk-matrix"
+version = "0.1.0"
+edition = "2021"
+description = "QRSDK Cause & Effect Matrix Engine — configurable scoring matrices"
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

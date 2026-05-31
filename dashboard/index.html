@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRSDK Dashboard</title>
+<script>
+async function analyze() {
+    const symbol = document.getElementById('symbol').value;
+    const bars = document.getElementById('bars').value;
+    const res = await fetch('/analyze', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({symbol, bars: parseInt(bars)})
+    });
+    const data = await res.json();
+    if (data.success) displayAnalysis(data.data);
+}
+
+function displayAnalysis(a) {
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('symbolName').textContent = a.symbol;
+    document.getElementById('trend').textContent = a.trend.direction + ' (' + a.trend.confidence.toFixed(0) + '%)';
+    document.getElementById('strength').textContent = a.trend_strength.strength + ' (' + a.trend_strength.score.toFixed(0) + ')';
+    document.getElementById('momentum').textContent = a.momentum.state + ' (' + a.momentum.score.toFixed(0) + ')';
+    document.getElementById('volatility').textContent = a.volatility.level + ' (' + a.volatility.score.toFixed(0) + ')';
+    document.getElementById('institutional').textContent = a.institutional.bias + ' (' + a.institutional.score.toFixed(0) + ')';
+    document.getElementById('quantScore').textContent = a.quant_score.total.toFixed(1) + '/100';
+    document.getElementById('decision').textContent = a.decision.decision + ' (' + a.decision.confidence.toFixed(0) + '%)';
+
+    const gauge = document.getElementById('scoreGauge');
+    gauge.style.width = Math.min(a.quant_score.total, 100) + '%';
+    gauge.style.background = a.quant_score.total >= 60 ? '#4CAF50' : a.quant_score.total >= 40 ? '#FFC107' : '#F44336';
+
+    const reasons = document.getElementById('reasons');
+    reasons.innerHTML = '';
+    a.decision.reasons.forEach(r => { const li = document.createElement('li'); li.textContent = r; reasons.appendChild(li); });
+}
+
+async function loadIndicators() {
+    const res = await fetch('/indicators');
+    const data = await res.json();
+    const div = document.getElementById('indicatorList');
+    div.innerHTML = '<h3>Indicators (' + data.total + ' total)</h3>';
+    for (const [cat, inds] of Object.entries(data.categories)) {
+        div.innerHTML += '<div class="category"><h4>' + cat + '</h4><div class="tags">' +
+            inds.map(i => '<span class="tag">' + i + '</span>').join('') + '</div></div>';
+    }
+}
+
+window.onload = () => { loadIndicators(); analyze(); };
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #c9d1d9; padding: 20px; }
+.container { max-width: 900px; margin: 0 auto; }
+h1 { color: #58a6ff; margin-bottom: 20px; font-size: 24px; }
+h1 span { color: #8b949e; font-size: 14px; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+select, input, button { background: #21262d; border: 1px solid #30363d; color: #c9d1d9; padding: 8px 16px; border-radius: 6px; font-size: 14px; }
+button { background: #238636; border-color: #2ea043; cursor: pointer; font-weight: 600; }
+button:hover { background: #2ea043; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.metric { text-align: center; padding: 12px; background: #0d1117; border-radius: 6px; }
+.metric .label { color: #8b949e; font-size: 12px; text-transform: uppercase; }
+.metric .value { font-size: 18px; font-weight: bold; margin-top: 4px; }
+.score-bar { height: 24px; background: #21262d; border-radius: 12px; overflow: hidden; margin: 12px 0; }
+.score-fill { height: 100%; border-radius: 12px; transition: width 0.5s; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; color: #fff; }
+.decision-box { text-align: center; padding: 16px; border-radius: 8px; font-size: 28px; font-weight: bold; }
+.category { margin-bottom: 12px; }
+.category h4 { color: #58a6ff; margin-bottom: 6px; text-transform: capitalize; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { background: #21262d; color: #8b949e; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+#results { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>QRSDK <span>Quantitative Research Dashboard</span></h1>
+<div class="card">
+<div class="controls">
+<select id="symbol"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>BTCUSD</option><option>XAUUSD</option></select>
+<input type="number" id="bars" value="200" min="50" max="1000" style="width:80px">
+<button onclick="analyze()">Analyze</button>
+</div>
+</div>
+<div id="results">
+<div class="card"><h2 id="symbolName" style="color:#58a6ff"></h2></div>
+<div class="card">
+<div class="grid">
+<div class="metric"><div class="label">Trend</div><div class="value" id="trend" style="color:#58a6ff">—</div></div>
+<div class="metric"><div class="label">Strength</div><div class="value" id="strength" style="color:#58a6ff">—</div></div>
+<div class="metric"><div class="label">Momentum</div><div class="value" id="momentum" style="color:#58a6ff">—</div></div>
+<div class="metric"><div class="label">Volatility</div><div class="value" id="volatility" style="color:#58a6ff">—</div></div>
+<div class="metric"><div class="label">Institutional</div><div class="value" id="institutional" style="color:#58a6ff">—</div></div>
+</div>
+</div>
+<div class="card">
+<div class="metric"><div class="label">Quant Score</div><div class="value" id="quantScore" style="font-size:24px">—</div></div>
+<div class="score-bar"><div class="score-fill" id="scoreGauge" style="width:0%">0.0</div></div>
+</div>
+<div class="card" id="decisionCard">
+<div class="metric"><div class="label">Decision</div><div id="decision" class="decision-box" style="color:#FFC107">—</div></div>
+<ul id="reasons" style="margin-top:8px;padding-left:20px;color:#8b949e"></ul>
+</div>
+<div class="card" id="indicatorList"></div>
+</div>
+</div>
+</body>
+</html>

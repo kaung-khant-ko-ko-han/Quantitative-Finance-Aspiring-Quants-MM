@@ -1,0 +1,9 @@
+[package]
+name = "qrsdk-indicators"
+version = "0.1.0"
+edition = "2021"
+description = "QRSDK Indicators — all 60+ technical indicators across 5 categories"
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }

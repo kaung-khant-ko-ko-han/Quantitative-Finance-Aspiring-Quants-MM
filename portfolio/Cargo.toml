@@ -1,0 +1,9 @@
+[package]
+name = "qrsdk-portfolio"
+version = "0.1.0"
+edition = "2021"
+description = "QRSDK Portfolio Module"
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+qrsdk-engines = { path = "../engines" }

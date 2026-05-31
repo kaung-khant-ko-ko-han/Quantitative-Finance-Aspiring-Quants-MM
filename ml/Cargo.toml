@@ -1,0 +1,8 @@
+[package]
+name = "qrsdk-ml"
+version = "0.1.0"
+edition = "2021"
+description = "QRSDK Ml Module"
+
+[dependencies]
+qrsdk-core = { path = "../core" }

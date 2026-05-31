@@ -1,0 +1,11 @@
+[package]
+name = "qrsdk-backtesting"
+version = "0.1.0"
+edition = "2021"
+description = "QRSDK Backtesting Module"
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+qrsdk-engines = { path = "../engines" }
+qrsdk-scoring = { path = "../scoring" }
+qrsdk-decision = { path = "../decision" }

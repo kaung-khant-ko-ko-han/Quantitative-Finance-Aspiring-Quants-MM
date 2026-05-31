@@ -1,0 +1,9 @@
+[package]
+name = "qrsdk-dashboard"
+version = "0.1.0"
+edition = "2021"
+description = "QRSDK Dashboard Module"
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+qrsdk-api = { path = "../api" }

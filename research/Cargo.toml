@@ -1,0 +1,10 @@
+[package]
+name = "qrsdk-research"
+version = "0.1.0"
+edition = "2021"
+description = "QRSDK Research Module"
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+qrsdk-indicators = { path = "../indicators" }
+qrsdk-engines = { path = "../engines" }
