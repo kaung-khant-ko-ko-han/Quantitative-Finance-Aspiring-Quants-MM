@@ -1,0 +1,16 @@
+# Rust build artifacts
+qrsdk/target/
+qrsdk/Cargo.lock
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Data
+data/
+*.db
+
+# Environment
+.env
+*.log

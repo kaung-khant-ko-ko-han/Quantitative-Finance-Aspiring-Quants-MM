@@ -1,0 +1,8 @@
+[package]
+name = "qrsdk-scoring"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+serde.workspace = true

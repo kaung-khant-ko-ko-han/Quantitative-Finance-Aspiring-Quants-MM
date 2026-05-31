@@ -1,0 +1,16 @@
+{
+  "telegram_token": "",
+  "telegram_chat_id": "",
+  "default_pair": "EUR/USD",
+  "default_timeframe": "h1",
+  "risk_per_trade": 1.0,
+  "max_drawdown": 20.0,
+  "signal_threshold": 70.0,
+  "pairs": [
+    "EUR/USD",
+    "GBP/USD",
+    "USD/JPY",
+    "AUD/USD",
+    "USD/CAD"
+  ]
+}

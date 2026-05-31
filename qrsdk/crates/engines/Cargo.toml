@@ -1,0 +1,10 @@
+[package]
+name = "qrsdk-engines"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+qrsdk-core = { path = "../core" }
+qrsdk-indicators = { path = "../indicators" }
+serde.workspace = true
+serde_json.workspace = true
